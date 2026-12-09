@@ -5,7 +5,7 @@ class GildedRose {
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String CONJURED = "Conjured";
-
+    private static final String FISH = "Fresh Fish";
     private static final int MIN_QUALITY = 0;
     private static final int MAX_QUALITY = 50;
     private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
@@ -36,8 +36,14 @@ class GildedRose {
             increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         } else if (item.name.equals(BACKSTAGE_PASS)) {
             updateBackstagePass(item);
+        } else if (isFish(item)){
+            decreaseQuality(item, 3);
+            if (hasPassedSellByDate(item)){
+                setQuality(item, MIN_QUALITY);
+            }
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+            
         } else {
             decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         }
@@ -65,6 +71,10 @@ class GildedRose {
         return item.name.equals(SULFURAS);
     }
 
+    private boolean isFish(Item item) {
+        return item.name.equals(FISH);
+    }
+
     private boolean hasPassedSellByDate(Item item) {
         return item.sellIn <= 0;
     }
@@ -75,5 +85,8 @@ class GildedRose {
 
     private void decreaseQuality(Item item, int amount) {
         item.quality = Math.max(MIN_QUALITY, item.quality - amount);
+    }
+    private void setQuality(Item item, int amount){
+        item.quality = amount;
     }
 }
