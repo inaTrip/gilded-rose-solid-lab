@@ -1,15 +1,15 @@
 package com.gildedrose;
 
 class GildedRose {
-    private static final String AGED_BRIE = "Aged Brie";
-    private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
-    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
-    private static final String CONJURED = "Conjured";
-    private static final String FISH = "Fresh Fish";
-    private static final int MIN_QUALITY = 0;
-    private static final int MAX_QUALITY = 50;
-    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
-    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
+    public static final String AGED_BRIE = "Aged Brie";
+    public static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
+    public static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    public static final String CONJURED = "Conjured";
+    public static final String FISH = "Fresh Fish";
+    public static final int MIN_QUALITY = 0;
+    public static final int MAX_QUALITY = 50;
+    public static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
+    public static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
 
     Item[] items;
 
@@ -89,4 +89,5 @@ class GildedRose {
     private void setQuality(Item item, int amount){
         item.quality = amount;
     }
+
 }
