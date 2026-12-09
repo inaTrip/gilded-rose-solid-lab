@@ -29,7 +29,7 @@ abstract class ShelfItem {
             return item.sellIn <= 0;
         }
         public static ShelfItem of(Item item) {
-            if(item.name.equals(CONJURED)) {
+            if(item.name.startsWith(CONJURED)) {
                 return new Conjured(item);
             } else if (item.name.equals(AGED_BRIE)) {
                 return new AgedBrie(item);
